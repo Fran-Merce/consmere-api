@@ -1,0 +1,23 @@
+import { Inject, Injectable } from '@nestjs/common';
+
+import BaseCrudUseCase from '@common/base/application/use-case/base.crud.use-case';
+import { BaseResponseAdapter } from '@common/base/application/adapter/base-response.adapter';
+import { DtoMapper } from '@common/base/application/mapper/dto.mapper';
+
+import { <%= pascalCase(name) %> } from '@/module/<%= kebabCase(name) %>/domain/<%= kebabCase(name) %>.entity';
+import { <%= pascalCase(name) %>Dto } from '@/module/<%= kebabCase(name) %>/application/dto/<%= kebabCase(name) %>.dto';
+import { Create<%= pascalCase(name) %>Dto } from '@/module/<%= kebabCase(name) %>/application/dto/create-<%= kebabCase(name) %>.dto';
+import { Update<%= pascalCase(name) %>Dto } from '@/module/<%= kebabCase(name) %>/application/dto/update-<%= kebabCase(name) %>.dto';
+import { <%= constantCase(name) %>_REPOSITORY_KEY, I<%= pascalCase(name) %>Repository } from '@/module/<%= kebabCase(name) %>/application/repository/<%= kebabCase(name) %>.repository.interface';
+
+@Injectable()
+export class <%= pascalCase(name) %>CrudUseCase extends BaseCrudUseCase<<%= pascalCase(name) %>, <%= pascalCase(name) %>Dto, Create<%= pascalCase(name) %>Dto, Update<%= pascalCase(name) %>Dto> {
+  constructor(
+    @Inject(<%= constantCase(name) %>_REPOSITORY_KEY)
+    repository: I<%= pascalCase(name) %>Repository,
+    mapper: DtoMapper,
+    responseAdapter: BaseResponseAdapter,
+  ) {
+    super(repository, mapper, responseAdapter, <%= pascalCase(name) %>.getEntityName());
+  }
+}

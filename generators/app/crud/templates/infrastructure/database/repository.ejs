@@ -1,0 +1,20 @@
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+
+
+import BaseRepository from '@common/base/infrastructure/database/base.repository';
+
+
+import { <%= pascalCase(name) %> } from '@/module/<%= kebabCase(name) %>/domain/<%= kebabCase(name) %>.entity';
+import { <%= pascalCase(name) %>Schema } from '@/module/<%= kebabCase(name) %>/infrastructure/database/<%= kebabCase(name) %>.schema';
+
+@Injectable()
+export class <%= pascalCase(name) %>PostgresRepository extends BaseRepository<<%= pascalCase(name) %>> {
+  constructor(
+    @InjectRepository(<%= pascalCase(name) %>Schema)
+    protected readonly repository: Repository<<%= pascalCase(name) %>>
+   ) {
+    super(repository);
+  }
+}

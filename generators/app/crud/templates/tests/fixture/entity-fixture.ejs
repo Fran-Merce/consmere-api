@@ -1,0 +1,12 @@
+entity: <%= pascalCase(name) %>
+items:
+  <%= camelCase(name) %>1:
+    name: Test <%= pascalCase(name) %> 1
+  <%= camelCase(name) %>2:
+    name: Test <%= pascalCase(name) %> 2
+  <%= camelCase(name) %>3:
+    name: Test <%= pascalCase(name) %> 3
+  romance:
+    name: 'John'
+  <%= camelCase(name) %>{4..23}:
+    name: '{{string.alpha}}'

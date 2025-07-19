@@ -1,0 +1,16 @@
+import { AppAction } from '@module/iam/authorization/domain/app-action.enum';
+import { IPermissionsDefinition } from '@module/iam/authorization/infrastructure/policy/type/permissions-definition.interface';
+
+import { <%= pascalCase(name) %> } from '@/module/<%= kebabCase(name) %>/domain/<%= kebabCase(name) %>.entity';
+
+export const <%= camelCase(name) %>Permissions: IPermissionsDefinition = {
+  regular(_, { can }) {
+    can(AppAction.Read, <%= pascalCase(name) %>);
+  },
+  admin(_, { can }) {
+    can(AppAction.Manage, <%= pascalCase(name) %>);
+  },
+  superAdmin(_, { can }) {
+    can(AppAction.Manage, <%= pascalCase(name) %>);
+  },
+};

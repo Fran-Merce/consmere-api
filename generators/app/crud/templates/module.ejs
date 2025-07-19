@@ -1,0 +1,45 @@
+import { Module, Provider } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+
+import { AuthorizationModule } from '@module/iam/authorization/authorization.module';
+
+import { <%= pascalCase(name) %>Schema } from '@/module/<%= kebabCase(name) %>/infrastructure/database/<%= kebabCase(name) %>.schema';
+import { <%= pascalCase(name) %>Controller } from '@/module/<%= kebabCase(name) %>/interface/<%= kebabCase(name) %>.controller';
+import { <%= pascalCase(name) %>CrudUseCase } from '@/module/<%= kebabCase(name) %>/application/use-cases/<%= kebabCase(name) %>-crud.use-case';
+import { <%= constantCase(name) %>_REPOSITORY_KEY } from '@/module/<%= kebabCase(name) %>/application/repository/<%= kebabCase(name) %>.repository.interface';
+import { <%= pascalCase(name) %>PostgresRepository } from '@/module/<%= kebabCase(name) %>/infrastructure/database/<%= kebabCase(name) %>.postgres.repository';
+import { <%= camelCase(name) %>Permissions } from '@/module/<%= kebabCase(name) %>/domain/<%= kebabCase(name) %>.permission';
+
+import { Create<%= pascalCase(name) %>PolicyHandler } from '@/module/<%= kebabCase(name) %>/application/policy/create-<%= kebabCase(name) %>.policy-handler';
+import { Delete<%= pascalCase(name) %>PolicyHandler } from '@/module/<%= kebabCase(name) %>/application/policy/delete-<%= kebabCase(name) %>.policy-handler';
+import { Read<%= pascalCase(name) %>PolicyHandler } from '@/module/<%= kebabCase(name) %>/application/policy/read-<%= kebabCase(name) %>.policy-handler';
+import { Update<%= pascalCase(name) %>PolicyHandler } from '@/module/<%= kebabCase(name) %>/application/policy/update-<%= kebabCase(name) %>.policy-handler';
+
+const policyHandlersProviders = [
+  Read<%= pascalCase(name) %>PolicyHandler,
+  Create<%= pascalCase(name) %>PolicyHandler,
+  Update<%= pascalCase(name) %>PolicyHandler,
+  Delete<%= pascalCase(name) %>PolicyHandler,
+];
+
+const <%= camelCase(name) %>RepositoryProvider: Provider = {
+  provide: <%= constantCase(name) %>_REPOSITORY_KEY,
+  useClass: <%= pascalCase(name) %>PostgresRepository,
+};
+
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([<%= pascalCase(name) %>Schema]),
+    AuthorizationModule.forFeature({
+      permissions: <%= camelCase(name) %>Permissions,
+    }),
+  ],
+  controllers: [<%= pascalCase(name) %>Controller],
+  providers: [
+    <%= pascalCase(name) %>CrudUseCase,
+    <%= camelCase(name) %>RepositoryProvider,
+    ...policyHandlersProviders,
+  ],
+  exports: [<%= pascalCase(name) %>CrudUseCase],
+})
+export class <%= pascalCase(name) %>Module {}

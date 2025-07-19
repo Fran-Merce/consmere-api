@@ -1,0 +1,7 @@
+import { <%= pascalCase(name) %>Dto } from '@module/<%= kebabCase(name) %>/application/dto/<%= kebabCase(name) %>.dto';
+
+import { FilterOptions } from '@common/base/get-all-options.interface';
+
+export class <%= pascalCase(name) %>FilterQueryParamsDto
+  extends <%= pascalCase(name) %>Dto
+  implements FilterOptions<<%= pascalCase(name) %>Dto> {}

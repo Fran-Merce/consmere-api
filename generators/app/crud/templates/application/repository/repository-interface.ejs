@@ -1,0 +1,6 @@
+import BaseRepository from '@common/base/infrastructure/database/base.repository';
+import { <%= pascalCase(name) %> } from '@/module/<%= kebabCase(name) %>/domain/<%= kebabCase(name) %>.entity';
+
+export const <%= constantCase(name) %>_REPOSITORY_KEY = '<%= kebabCase(name) %>_repository';
+
+export interface I<%= pascalCase(name) %>Repository extends BaseRepository<<%= pascalCase(name) %>> {}
